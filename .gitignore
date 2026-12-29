@@ -1,0 +1,38 @@
+# Build artifacts
+rust_dgdm/target/
+rust_dgdm/dist_rust/
+target/
+dist/
+build/
+
+# Prebuilt binaries & packaged releases (publish installers via GitHub Releases)
+*.exe
+*.zip
+*.7z
+*.rar
+*.msi
+*.pdb
+DGDownloadManager_Release/
+rust_dgdm/bin/
+
+# Local runtime / database / temp files
+*.db
+*.db-shm
+*.db-wal
+*.dgpart
+*.log
+.dgdm_data/
+temp/
+
+# Legacy Python environment & caches
+.venv/
+__pycache__/
+*.pyc
+*.spec
+
+# Editor / OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

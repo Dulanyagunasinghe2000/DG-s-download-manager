@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DG Download Manager</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span id="statusDot" class="dot offline"></span>
+      <div>
+        <div class="title">DG Download Manager</div>
+        <div id="statusText" class="subtitle">Checking bridge...</div>
+      </div>
+    </div>
+    <div class="speed-pill" id="globalSpeed">↓ 0 B/s</div>
+  </header>
+
+  <section class="quick-add">
+    <input id="urlInput" type="text" placeholder="Paste HTTP, Magnet, or Video URL..." />
+    <button id="addBtn" class="btn primary">Add</button>
+    <button id="grabPageBtn" class="btn secondary" title="Grab video from current tab">🎬 Page</button>
+  </section>
+
+  <section class="controls-bar">
+    <label class="toggle"><input type="checkbox" id="autoCapture" /> Auto-Capture</label>
+    <label class="toggle"><input type="checkbox" id="autoLaunchApp" /> Auto-Launch</label>
+    <label class="toggle"><input type="checkbox" id="videoGrabber" /> Sniff</label>
+    <label class="toggle"><input type="checkbox" id="showVideoPill" /> Pill</label>
+    <button id="pauseAllBtn" class="btn tiny">Pause All</button>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      Detected Media on This Tab <span id="mediaCount" class="badge">0</span>
+      <button id="clearMediaBtn" class="btn tiny" style="margin-left:auto" title="Clear detected media history">Clear</button>
+    </div>
+    <div id="mediaList" class="list empty">No media streams detected yet on this tab.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">Recent Downloads</div>
+    <div id="dlList" class="list empty">No downloads yet.</div>
+  </section>
+
+  <footer class="footer">
+    <span>Bridge Port:</span>
+    <input id="portInput" type="number" min="1024" max="65535" />
+    <span>Min KB:</span>
+    <input id="minKbInput" type="number" min="0" max="100000" />
+    <button id="saveCfgBtn" class="btn tiny">Save</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

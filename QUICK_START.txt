@@ -1,0 +1,45 @@
+DG DOWNLOAD MANAGER (DGDM) v1.0.0 - QUICK START GUIDE
+======================================================
+
+This repository contains the Rust source edition (v1.0.0) and Manifest V3
+browser extension. For full build details, see SETUP.md.
+
+1. RUN OR BUILD THE APP
+-----------------------
+- Prebuilt Installer (from GitHub Releases):
+    Double-click "DGDownloadManager_Setup.exe" and follow the wizard.
+    Default install folder: %LOCALAPPDATA%\Programs\DGDownloadManager
+
+- Build from Source (Windows 10/11 64-bit):
+    1) Install Rust (https://rustup.rs/) and VS C++ Build Tools.
+    2) (Optional for YouTube/HLS video) Place yt-dlp.exe, deno.exe, and
+       ffmpeg.exe into: rust_dgdm\bin\
+    3) Run: rust_dgdm\build_rust.bat
+    4) Run the generated installer in:
+       DGDownloadManager_Release\DGDownloadManager_Setup.exe
+
+2. INSTALL THE BROWSER EXTENSION (Chrome / Brave / Edge)
+--------------------------------------------------------
+1. Go to chrome://extensions (or brave://extensions / edge://extensions).
+2. Turn ON "Developer mode" (top-right toggle).
+3. Click "Load unpacked".
+4. Select the permanently installed folder:
+   %LOCALAPPDATA%\Programs\DGDownloadManager\chrome_extension
+   (Or the repo's chrome_extension\ folder when running portable.)
+5. Pin "DG Download Manager Integration" to your browser toolbar.
+
+3. KEY FEATURES
+---------------
+- Multi-connection HTTP/HTTPS downloads (1-32 threads) with Pause & Resume.
+- Browser Auto-Launch via DGDMNativeHost.exe (hold Alt while clicking to bypass).
+- Torrents & Magnets via librqbit (click "Torrent" or drop a .torrent/magnet).
+- Video & Stream Grabber (yt-dlp.exe + deno.exe + ffmpeg.exe) + sniffed history
+  with Delete Selected / Clear All Sniffed controls.
+- After-Download Options on "Download Now":
+    1) Keep software open (Standby - Default)
+    2) Close the app after download finishes
+    3) Close the app and shut down the device
+
+4. TESTS
+--------
+    cargo test --manifest-path rust_dgdm\Cargo.toml --workspace
